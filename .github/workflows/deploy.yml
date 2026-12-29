@@ -3,15 +3,19 @@ name: Deploy
 on:
     workflow_dispatch:
 
+permissions:
+    actions: write
+    contents: write
+
 jobs:
     github_pages_deploy:
         runs-on: ubuntu-latest
         steps:
             - name: Cancel Previous Runs
-              uses: styfle/cancel-workflow-action@0.9.1
-            - uses: actions/checkout@v3
+              uses: styfle/cancel-workflow-action@a40b8845c0683271d9f53dfcb887a7e181d3918b # 0.9.1
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
             - name: Use Node.js 22.x
-              uses: actions/setup-node@v3
+              uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
               with:
                   node-version: 22.x
             - name: Install dependencies
@@ -20,7 +24,7 @@ jobs:
                   npm run export
                   touch out/.nojekyll
             - name: Deploy
-              uses: JamesIves/github-pages-deploy-action@v4
+              uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4
               with:
                   folder: out
                   branch: gh-pages
